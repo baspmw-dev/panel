@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="th" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Domain Panel - DNS & Client Management</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = { darkMode: 'class' };
+    </script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body class="min-h-screen bg-slate-950 text-slate-100 transition-colors duration-300 dark:bg-slate-950 dark:text-slate-100">
+    <div class="flex min-h-screen flex-col lg:flex-row">
+      <aside class="w-full border-b border-slate-800 bg-slate-900/90 p-4 lg:w-72 lg:border-b-0 lg:border-r lg:p-6">
+        <div class="mb-6">
+          <h1 class="text-2xl font-black tracking-[0.2em] text-cyan-400">DOMAIN PANEL</h1>
+          <p class="mt-1 text-sm text-slate-400">DNS, IP, SSL และการตั้งค่าไคลเอ็นต์</p>
+        </div>
+
+        <nav class="space-y-2">
+          <a href="./index.html" class="nav-link flex items-center gap-3 rounded-xl bg-cyan-600/90 p-3 font-medium text-white">
+            <i class="fa-solid fa-chart-line"></i>
+            Dashboard
+          </a>
+          <a href="./domain.html" class="nav-link flex items-center gap-3 rounded-xl p-3 text-slate-300 transition hover:bg-slate-800">
+            <i class="fa-solid fa-globe"></i>
+            Domains
+          </a>
+          <a href="./dns-record.html" class="nav-link flex items-center gap-3 rounded-xl p-3 text-slate-300 transition hover:bg-slate-800">
+            <i class="fa-solid fa-network-wired"></i>
+            DNS Records
+          </a>
+          <a href="./ip-address.html" class="nav-link flex items-center gap-3 rounded-xl p-3 text-slate-300 transition hover:bg-slate-800">
+            <i class="fa-solid fa-server"></i>
+            IP Address
+          </a>
+          <a href="./buy-domain.html" class="nav-link flex items-center gap-3 rounded-xl p-3 text-slate-300 transition hover:bg-slate-800">
+            <i class="fa-solid fa-cart-shopping"></i>
+            Buy Domain
+          </a>
+          <a href="./index.html#settings" class="nav-link flex items-center gap-3 rounded-xl p-3 text-slate-300 transition hover:bg-slate-800">
+            <i class="fa-solid fa-gear"></i>
+            Settings
+          </a>
+        </nav>
+      </aside>
+
+      <main class="flex-1 overflow-auto">
+        <header class="border-b border-slate-800 bg-slate-900/80 px-4 py-4 sm:px-6 lg:px-8">
+          <div class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+            <div>
+              <p class="text-sm font-semibold uppercase tracking-[0.3em] text-cyan-400">Control Center</p>
+              <h2 class="text-2xl font-bold">จัดการโดเมนและ DNS อย่างรวดเร็ว</h2>
+              <p class="mt-1 text-sm text-slate-400">ตั้งค่า IP, DNS, SSL และข้อมูลลูกค้าจากหน้าเดียว</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-3">
+              <button id="theme-toggle" class="rounded-xl border border-slate-700 bg-slate-800 px-4 py-2 text-sm font-medium text-slate-100 transition hover:border-cyan-400 hover:text-cyan-400">
+                <i class="fa-solid fa-moon mr-2"></i>
+                สลับธีม
+              </button>
+              <button id="export-json-btn" class="rounded-xl border border-emerald-500/40 bg-emerald-600/20 px-4 py-2 text-sm font-semibold text-emerald-300 transition hover:bg-emerald-500/30">
+                <i class="fa-solid fa-file-export mr-2"></i>
+                บันทึก JSON
+              </button>
+              <button id="add-domain-btn" class="rounded-xl bg-cyan-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-cyan-500">
+                <i class="fa-solid fa-plus mr-2"></i>
+                เพิ่มโดเมน
+              </button>
+            </div>
+          </div>
+        </header>
+
+        <section id="dashboard" class="grid gap-4 p-4 sm:p-6 lg:grid-cols-4 lg:p-8">
+          <div class="rounded-2xl border border-slate-800 bg-slate-900 p-5 shadow-lg shadow-black/20">
+            <p class="text-sm text-slate-400">โดเมนทั้งหมด</p>
+            <p class="mt-3 text-3xl font-bold" id="stats-domains">0</p>
+          </div>
+          <div class="rounded-2xl border border-slate-800 bg-slate-900 p-5 shadow-lg shadow-black/20">
+            <p class="text-sm text-slate-400">DNS Records</p>
+            <p class="mt-3 text-3xl font-bold" id="stats-records">0</p>
+          </div>
+          <div class="rounded-2xl border border-slate-800 bg-slate-900 p-5 shadow-lg shadow-black/20">
+            <p class="text-sm text-slate-400">SSL Enabled</p>
+            <p class="mt-3 text-3xl font-bold text-emerald-400">12</p>
+          </div>
+          <div class="rounded-2xl border border-slate-800 bg-slate-900 p-5 shadow-lg shadow-black/20">
+            <p class="text-sm text-slate-400">ลูกค้าใช้งาน</p>
+            <p class="mt-3 text-3xl font-bold">9</p>
+          </div>
+        </section>
+
+        <section id="domains" class="px-4 pb-6 sm:px-6 lg:px-8">
+          <div class="grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
+            <div class="rounded-2xl border border-slate-800 bg-slate-900 p-6 shadow-lg shadow-black/20">
+              <div class="mb-4 flex items-center justify-between">
+                <div>
+                  <h3 class="text-xl font-semibold">รายการโดเมน</h3>
+                  <p class="text-sm text-slate-400">จัดการโดเมนที่ลงทะเบียนไว้</p>
+                </div>
+                <button id="open-domain-form" class="rounded-xl bg-cyan-600 px-3 py-2 text-sm font-semibold text-white transition hover:bg-cyan-500">
+                  <i class="fa-solid fa-plus mr-2"></i>
+                  เพิ่มใหม่
+                </button>
+              </div>
+              <div id="domains-list" class="space-y-3"></div>
+            </div>
+
+            <div class="rounded-2xl border border-slate-800 bg-slate-900 p-6 shadow-lg shadow-black/20">
+              <h3 class="text-xl font-semibold">แบบฟอร์มเพิ่มโดเมน</h3>
+              <p class="mt-1 text-sm text-slate-400">กรอกข้อมูลเพื่อเพิ่มโดเมนใหม่</p>
+              <form id="domain-form" class="mt-5 space-y-4">
+                <label class="text-sm text-slate-400">
+                  โดเมน
+                  <input id="domain-name" placeholder="example.com" required class="mt-2 w-full rounded-xl border border-slate-700 bg-slate-800 p-3 outline-none transition focus:border-cyan-500" />
+                </label>
+                <label class="text-sm text-slate-400">
+                  Server IP
+                  <input id="domain-ip" value="103.25.45.100" required class="mt-2 w-full rounded-xl border border-slate-700 bg-slate-800 p-3 outline-none transition focus:border-cyan-500" />
+                </label>
+                <label class="text-sm text-slate-400">
+                  Port
+                  <input id="domain-port" value="25565" class="mt-2 w-full rounded-xl border border-slate-700 bg-slate-800 p-3 outline-none transition focus:border-cyan-500" />
+                </label>
+                <label class="text-sm text-slate-400">
+                  Nameserver
+                  <input id="domain-ns" value="ns1.example.com" class="mt-2 w-full rounded-xl border border-slate-700 bg-slate-800 p-3 outline-none transition focus:border-cyan-500" />
+                </label>
+                <div class="flex gap-3">
+                  <button type="submit" class="rounded-xl bg-emerald-600 px-4 py-2 font-semibold text-white transition hover:bg-emerald-500">
+                    บันทึกโดเมน
+                  </button>
+                  <button type="button" id="cancel-domain-form" class="rounded-xl border border-slate-700 px-4 py-2 font-semibold text-slate-300 transition hover:border-slate-500 hover:text-white">
+                    ล้าง
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <section class="px-4 pb-6 sm:px-6 lg:px-8" id="records">
+          <div class="rounded-2xl border border-slate-800 bg-slate-900 shadow-lg shadow-black/20">
+            <div class="flex flex-col gap-4 border-b border-slate-800 p-6 md:flex-row md:items-center md:justify-between">
+              <div>
+                <h3 class="text-xl font-semibold">DNS Records</h3>
+                <p class="text-sm text-slate-400">เพิ่ม แก้ไข หรือลบเรกคอร์ด DNS</p>
+              </div>
+              <button id="add-record-btn" class="rounded-xl bg-cyan-600 px-4 py-2 font-semibold text-white transition hover:bg-cyan-500">
+                <i class="fa-solid fa-plus mr-2"></i>
+                เพิ่ม Record
+              </button>
+            </div>
+
+            <div class="grid gap-4 border-b border-slate-800 p-6 lg:grid-cols-4">
+              <label class="text-sm text-slate-400">
+                Type
+                <select id="record-type" class="mt-2 w-full rounded-xl border border-slate-700 bg-slate-800 p-3 outline-none transition focus:border-cyan-500">
+                  <option>A</option>
+                  <option>AAAA</option>
+                  <option>CNAME</option>
+                  <option>MX</option>
+                  <option>TXT</option>
+                </select>
+              </label>
+              <label class="text-sm text-slate-400">
+                Host
+                <input id="record-host" value="@" class="mt-2 w-full rounded-xl border border-slate-700 bg-slate-800 p-3 outline-none transition focus:border-cyan-500" />
+              </label>
+              <label class="text-sm text-slate-400">
+                Value
+                <input id="record-value" value="103.25.45.100" class="mt-2 w-full rounded-xl border border-slate-700 bg-slate-800 p-3 outline-none transition focus:border-cyan-500" />
+              </label>
+              <label class="text-sm text-slate-400">
+                TTL
+                <input id="record-ttl" value="3600" class="mt-2 w-full rounded-xl border border-slate-700 bg-slate-800 p-3 outline-none transition focus:border-cyan-500" />
+              </label>
+            </div>
+            <div class="flex items-center justify-end px-6 pb-6 pt-4">
+              <button id="save-record-btn" class="rounded-xl bg-emerald-600 px-4 py-2 font-semibold text-white transition hover:bg-emerald-500">
+                บันทึกเรกคอร์ด
+              </button>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="min-w-full text-sm">
+                <thead class="bg-slate-800/80 text-left text-slate-300">
+                  <tr>
+                    <th class="p-4">TYPE</th>
+                    <th class="p-4">HOST</th>
+                    <th class="p-4">VALUE</th>
+                    <th class="p-4">TTL</th>
+                    <th class="p-4">ACTION</th>
+                  </tr>
+                </thead>
+                <tbody id="records-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="grid gap-6 px-4 pb-8 sm:px-6 lg:grid-cols-1 lg:px-8" id="ip">
+          <div class="rounded-2xl border border-slate-800 bg-slate-900 p-6 shadow-lg shadow-black/20" id="settings">
+            <h3 class="text-xl font-semibold">IP Management</h3>
+            <p class="mt-1 text-sm text-slate-400">ตรวจสอบพอร์ตและแอปพลิเคชันที่เชื่อมต่อ</p>
+            <div class="mt-5 space-y-3">
+              <div class="flex items-center justify-between rounded-xl border border-slate-800 bg-slate-800/70 p-4">
+                <span>IPv4 Primary</span>
+                <span class="font-semibold text-cyan-400">103.25.45.100</span>
+              </div>
+              <div class="flex items-center justify-between rounded-xl border border-slate-800 bg-slate-800/70 p-4">
+                <span>IPv6</span>
+                <span class="font-semibold text-cyan-400">2404:6800:4003:c00::67</span>
+              </div>
+              <div class="flex items-center justify-between rounded-xl border border-slate-800 bg-slate-800/70 p-4">
+                <span>Port Status</span>
+                <span class="font-semibold text-emerald-400">Open 25565</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="px-4 pb-8 sm:px-6 lg:px-8" id="settings">
+          <div class="rounded-2xl border border-slate-800 bg-slate-900 p-6 shadow-lg shadow-black/20">
+            <h3 class="text-xl font-semibold">การตั้งค่าเพิ่มเติม</h3>
+            <p class="mt-1 text-sm text-slate-400">ควบคุมความปลอดภัยและการเผยแพร่</p>
+            <div class="mt-5 space-y-4">
+              <label class="flex items-center justify-between rounded-xl border border-slate-800 bg-slate-800/70 p-4">
+                <span>เปิด SSL/TLS</span>
+                <input type="checkbox" checked class="h-5 w-5 rounded border-slate-600 bg-slate-700" />
+              </label>
+              <label class="flex items-center justify-between rounded-xl border border-slate-800 bg-slate-800/70 p-4">
+                <span>เปิด Proxy Protection</span>
+                <input type="checkbox" checked class="h-5 w-5 rounded border-slate-600 bg-slate-700" />
+              </label>
+              <label class="flex items-center justify-between rounded-xl border border-slate-800 bg-slate-800/70 p-4">
+                <span>อัปเดต DNS อัตโนมัติ</span>
+                <input type="checkbox" checked class="h-5 w-5 rounded border-slate-600 bg-slate-700" />
+              </label>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
+
+```

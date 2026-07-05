@@ -1,0 +1,85 @@
+:root {
+  color-scheme: dark;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #020617;
+  color: #f8fafc;
+}
+
+body.light {
+  background: #f8fafc;
+  color: #0f172a;
+}
+
+body.light .bg-slate-900,
+body.light .bg-slate-800,
+body.light .bg-slate-800\/70,
+body.light .bg-slate-950 {
+  background-color: #ffffff !important;
+}
+
+body.light .border-slate-800,
+body.light .border-slate-700 {
+  border-color: #e2e8f0 !important;
+}
+
+body.light .text-slate-400,
+body.light .text-slate-300 {
+  color: #64748b !important;
+}
+
+body.light .text-white,
+body.light .text-slate-100 {
+  color: #0f172a !important;
+}
+
+body.light .hover\:bg-slate-800:hover {
+  background-color: #f1f5f9 !important;
+}
+
+.panel-card {
+  box-shadow: 0 12px 30px rgba(2, 6, 23, 0.2);
+}
+
+.nav-link {
+  transition: all 0.2s ease;
+}
+
+.input-field {
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.input-field:focus {
+  border-color: #22d3ee;
+  box-shadow: 0 0 0 2px rgba(34, 211, 238, 0.15);
+}
+
+.qr-code-shell {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  border-radius: 1rem;
+  background: linear-gradient(135deg, rgba(34, 211, 238, 0.18), rgba(15, 23, 42, 0.95));
+}
+
+.qr-code-shell svg {
+  width: min(220px, 100%);
+  height: auto;
+  border-radius: 0.75rem;
+}
+
+.price-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.45rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  background: rgba(34, 211, 238, 0.16);
+  color: #67e8f9;
+}

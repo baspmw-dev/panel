@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="th" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DNS Records - Domain Panel</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = { darkMode: 'class' };
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body class="min-h-screen bg-slate-950 text-slate-100">
+    <div class="flex min-h-screen flex-col lg:flex-row">
+      <aside class="w-full border-b border-slate-800 bg-slate-900/90 p-4 lg:w-72 lg:border-b-0 lg:border-r lg:p-6">
+        <div class="mb-6">
+          <h1 class="text-2xl font-black tracking-[0.2em] text-cyan-400">DOMAIN PANEL</h1>
+          <p class="mt-1 text-sm text-slate-400">จัดการ DNS Record</p>
+        </div>
+        <nav class="space-y-2">
+          <a href="./index.html" class="nav-link flex items-center gap-3 rounded-xl p-3 text-slate-300 transition hover:bg-slate-800">
+            <i class="fa-solid fa-chart-line"></i> Dashboard
+          </a>
+          <a href="./domain.html" class="nav-link flex items-center gap-3 rounded-xl p-3 text-slate-300 transition hover:bg-slate-800">
+            <i class="fa-solid fa-globe"></i> Domains
+          </a>
+          <a href="./dns-record.html" class="nav-link flex items-center gap-3 rounded-xl bg-cyan-600/90 p-3 font-medium text-white">
+            <i class="fa-solid fa-network-wired"></i> DNS Records
+          </a>
+          <a href="./ip-address.html" class="nav-link flex items-center gap-3 rounded-xl p-3 text-slate-300 transition hover:bg-slate-800">
+            <i class="fa-solid fa-server"></i> IP Address
+          </a>
+          <a href="./buy-domain.html" class="nav-link flex items-center gap-3 rounded-xl p-3 text-slate-300 transition hover:bg-slate-800">
+            <i class="fa-solid fa-cart-shopping"></i> Buy Domain
+          </a>
+          <a href="./index.html#settings" class="nav-link flex items-center gap-3 rounded-xl p-3 text-slate-300 transition hover:bg-slate-800">
+            <i class="fa-solid fa-gear"></i> Settings
+          </a>
+        </nav>
+      </aside>
+
+      <main class="flex-1 overflow-auto p-4 sm:p-6 lg:p-8">
+        <div class="mb-6 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+          <div>
+            <p class="text-sm font-semibold uppercase tracking-[0.3em] text-cyan-400">DNS Records</p>
+            <h2 class="text-2xl font-bold">จัดการเรกคอร์ด DNS</h2>
+          </div>
+          <button id="theme-toggle" class="rounded-xl border border-slate-700 bg-slate-800 px-4 py-2 text-sm font-medium transition hover:border-cyan-400 hover:text-cyan-400">
+            <i class="fa-solid fa-moon mr-2"></i>สลับธีม
+          </button>
+        </div>
+
+        <div class="panel-card rounded-2xl border border-slate-800 bg-slate-900 shadow-lg">
+          <div class="flex flex-col gap-4 border-b border-slate-800 p-6 md:flex-row md:items-center md:justify-between">
+            <div>
+              <h3 class="text-xl font-semibold">DNS Records</h3>
+              <p class="text-sm text-slate-400">เพิ่ม แก้ไข หรือลบเรกคอร์ด DNS</p>
+            </div>
+            <button id="add-record-btn" class="rounded-xl bg-cyan-600 px-4 py-2 font-semibold text-white transition hover:bg-cyan-500">
+              <i class="fa-solid fa-plus mr-2"></i>เพิ่ม Record
+            </button>
+          </div>
+
+          <div class="grid gap-4 border-b border-slate-800 p-6 lg:grid-cols-4">
+            <label class="text-sm text-slate-400">
+              Type
+              <select id="record-type" class="input-field mt-2 w-full rounded-xl border border-slate-700 bg-slate-800 p-3 outline-none">
+                <option>A</option>
+                <option>AAAA</option>
+                <option>CNAME</option>
+                <option>MX</option>
+                <option>TXT</option>
+              </select>
+            </label>
+            <label class="text-sm text-slate-400">
+              Host
+              <input id="record-host" value="@" class="input-field mt-2 w-full rounded-xl border border-slate-700 bg-slate-800 p-3 outline-none" />
+            </label>
+            <label class="text-sm text-slate-400">
+              Value
+              <input id="record-value" value="103.25.45.100" class="input-field mt-2 w-full rounded-xl border border-slate-700 bg-slate-800 p-3 outline-none" />
+            </label>
+            <label class="text-sm text-slate-400">
+              TTL
+              <input id="record-ttl" value="3600" class="input-field mt-2 w-full rounded-xl border border-slate-700 bg-slate-800 p-3 outline-none" />
+            </label>
+          </div>
+          <div class="flex items-center justify-end px-6 pb-6 pt-4">
+            <button id="save-record-btn" class="rounded-xl bg-emerald-600 px-4 py-2 font-semibold text-white transition hover:bg-emerald-500">บันทึกเรกคอร์ด</button>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="min-w-full text-sm">
+              <thead class="bg-slate-800/80 text-left text-slate-300">
+                <tr>
+                  <th class="p-4">TYPE</th>
+                  <th class="p-4">HOST</th>
+                  <th class="p-4">VALUE</th>
+                  <th class="p-4">TTL</th>
+                  <th class="p-4">ACTION</th>
+                </tr>
+              </thead>
+              <tbody id="records-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
